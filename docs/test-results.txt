@@ -1,0 +1,15 @@
+.......................                                                  [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.12-final-0 _______________
+
+Name                              Stmts   Miss  Cover   Missing
+---------------------------------------------------------------
+src/platform_agents/__init__.py       0      0   100%
+src/platform_agents/builtins.py     109      5    95%   43, 47, 51, 102, 177
+src/platform_agents/cli.py           27      0   100%
+src/platform_agents/common.py        60      1    98%   37
+src/platform_agents/runtime.py      321     28    91%   44-45, 103, 130-141, 146, 161-164, 177-178, 209, 212, 254, 314, 426, 479, 503
+---------------------------------------------------------------
+TOTAL                               517     34    93%
+Required test coverage of 90% reached. Total coverage: 93.42%
+23 passed in 5.01s

@@ -1,0 +1,11 @@
+{
+  "security-and-access-management": "17b990fcdcd3f5d082af9fc5d88586dfb6857530",
+  "audit-and-governance": "695ffe61bff0de447bff252e752f98ac7eb88184",
+  "system-observability": "d8c1c6197f0a23e83d0309df8ef20517ebbbb502",
+  "financial-data-ingestion": "4d68367ed58f52a9b35fecefa9517605e2656216",
+  "data-quality-and-reconciliation": "b7fa634950fccb18614cca3699ecc795e8875512",
+  "financial-data-lakehouse": "bf4104fdd3a60545636b3d5a3cd44a4e786463bd",
+  "point-in-time-data-management": "5b16e97f3bcac91b2ae4655a7bf7bad7239200b5",
+  "real-time-event-processing": "10a535fa2d7f65db93bbb923dd67ee6cb8d13d3d",
+  "ai-model-serving": "4773006d838669cab33274addd3fdd3fb20a7b84"
+}

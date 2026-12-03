@@ -1,0 +1,1 @@
+PASS: actual CLI DAG scheduling, spawned handlers, worker restart, immutable receipts, persistent budgets, source-text-as-data and cancellation

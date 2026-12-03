@@ -24,3 +24,78 @@ jobs:
       - run: uv run python scripts/smoke.py
       - run: uv run pip-audit --skip-editable
       - run: uv build
+  foundation_integration:
+    needs: verify
+    runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: "3.12"
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.1
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: iamdpsingh/security-and-access-management
+          ref: 17b990fcdcd3f5d082af9fc5d88586dfb6857530
+          path: .integration/security-and-access-management
+          persist-credentials: false
+      - run: uv sync --locked --project .integration/security-and-access-management
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: iamdpsingh/audit-and-governance
+          ref: 695ffe61bff0de447bff252e752f98ac7eb88184
+          path: .integration/audit-and-governance
+          persist-credentials: false
+      - run: uv sync --locked --project .integration/audit-and-governance
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: iamdpsingh/system-observability
+          ref: d8c1c6197f0a23e83d0309df8ef20517ebbbb502
+          path: .integration/system-observability
+          persist-credentials: false
+      - run: uv sync --locked --project .integration/system-observability
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: iamdpsingh/financial-data-ingestion
+          ref: 4d68367ed58f52a9b35fecefa9517605e2656216
+          path: .integration/financial-data-ingestion
+          persist-credentials: false
+      - run: uv sync --locked --project .integration/financial-data-ingestion
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: iamdpsingh/data-quality-and-reconciliation
+          ref: b7fa634950fccb18614cca3699ecc795e8875512
+          path: .integration/data-quality-and-reconciliation
+          persist-credentials: false
+      - run: uv sync --locked --project .integration/data-quality-and-reconciliation
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: iamdpsingh/financial-data-lakehouse
+          ref: bf4104fdd3a60545636b3d5a3cd44a4e786463bd
+          path: .integration/financial-data-lakehouse
+          persist-credentials: false
+      - run: uv sync --locked --project .integration/financial-data-lakehouse
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: iamdpsingh/point-in-time-data-management
+          ref: 5b16e97f3bcac91b2ae4655a7bf7bad7239200b5
+          path: .integration/point-in-time-data-management
+          persist-credentials: false
+      - run: uv sync --locked --project .integration/point-in-time-data-management
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: iamdpsingh/real-time-event-processing
+          ref: 10a535fa2d7f65db93bbb923dd67ee6cb8d13d3d
+          path: .integration/real-time-event-processing
+          persist-credentials: false
+      - run: uv sync --locked --project .integration/real-time-event-processing
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: iamdpsingh/ai-model-serving
+          ref: 4773006d838669cab33274addd3fdd3fb20a7b84
+          path: .integration/ai-model-serving
+          persist-credentials: false
+      - run: uv sync --locked --project .integration/ai-model-serving
+      - run: uv run python scripts/integration_foundation.py --workspace .integration

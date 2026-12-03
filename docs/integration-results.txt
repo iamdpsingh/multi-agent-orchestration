@@ -1,0 +1,1 @@
+PASS: ten-component verification: captured/quality-gated Parquet/as-of feature → durable event → restarted two-agent DAG → authenticated fitted model inference → one result event; deliberate source redelivery produced no duplicate workflow/inference/publication; signed lineage, telemetry and the prior seven-component IAM/audit workflow also passed
