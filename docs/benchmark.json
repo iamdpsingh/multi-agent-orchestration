@@ -1,0 +1,13 @@
+{
+  "component_id": 74,
+  "workload": "five sequential DAG nodes using ten actual spawned planner/tool processes and durable receipts",
+  "operations": 5,
+  "elapsed_ms": 955.132,
+  "budget_ms": 20000,
+  "passed": true,
+  "environment": {
+    "python": "3.12.12",
+    "system": "Darwin",
+    "architecture": "arm64"
+  }
+}
